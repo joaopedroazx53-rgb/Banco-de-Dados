@@ -178,6 +178,135 @@ UPDATE tb_livros
 SET disponivel = 0
 WHERE ano_publicacao < 1999
 
+-- ATIVIDADE 20 --
+UPDATE tb_livros
+SET disponivel = TRUE
+WHERE disponivel = FALSE
+  AND ano_publicacao BETWEEN 1950 AND 2000;
+ 
+-- ATIVIDADE 21 --
+UPDATE tb_livros
+SET disponivel = FALSE
+WHERE id IN (
+    SELECT id
+    FROM (
+        SELECT id
+        FROM tb_livros
+        WHERE autor = 'Victor Hugo'
+    ) AS sub
+);
+ 
+-- ATIVIDADE 22 --
+UPDATE tb_livros
+SET disponivel = TRUE
+WHERE id IN (
+    SELECT id
+    FROM (
+        SELECT id
+        FROM tb_livros
+        WHERE disponivel = FALSE
+          AND ano_publicacao >= 1930
+          AND ano_publicacao <= 1950
+    ) AS sub
+);
+ 
+-- ATIVIDADE 23 --
+UPDATE tb_livros
+SET disponivel = TRUE
+WHERE autor LIKE '%Kafka%';
+ 
+-- ATIVIDADE 24 --
+UPDATE tb_livros
+SET disponivel = FALSE
+WHERE autor IN ('Dan Brown', 'George Orwell (Verificado)', 'H.G. Wells');
+ 
+-- ATIVIDADE 25 --
+UPDATE tb_livros
+SET disponivel = TRUE
+WHERE ano_publicacao BETWEEN 1930 AND 1969;
+ 
+-- ATIVIDADE 26 --
+UPDATE tb_livros
+SET autor = 'Autor Revisado'
+WHERE autor LIKE '%Tolstói%';
+ 
+-- ATIVIDADE 27 --
+UPDATE tb_livros
+SET disponivel = FALSE
+WHERE ano_publicacao < 1950
+   OR titulo LIKE '%Mundo%';
+ 
+-- ATIVIDADE 28 --
+UPDATE tb_livros
+SET disponivel = TRUE
+WHERE id IN (3, 6, 11, 18, 45);
+ 
+-- ATIVIDADE 29 --
+UPDATE tb_livros
+SET titulo = CONCAT(titulo, ' (Coleção Especial)')
+WHERE titulo LIKE '%Senhor%'
+   OR titulo LIKE '%Nárnia%';
+ 
+-- ATIVIDADE 30 --
+DELETE FROM tb_livros
+WHERE titulo = 'O Código Da Vinci';
+ 
+-- ATIVIDADE 31 --
+DELETE FROM tb_livros
+WHERE autor = 'H.G. Wells'
+  AND disponivel = FALSE;
+ 
+-- ATIVIDADE 32 --
+DELETE FROM tb_livros
+WHERE autor = 'Eça de Queirós';
+ 
+-- ATIVIDADE 33 --
+DELETE FROM tb_livros
+WHERE ano_publicacao < 0;
+ 
+-- ATIVIDADE 34 --
+DELETE FROM tb_livros
+WHERE autor = 'José de Alencar'
+  AND disponivel = TRUE;
+ 
+-- ATIVIDADE 35 --
+DELETE FROM tb_livros
+WHERE autor IN ('Victor Hugo', 'Franz Kafka')
+  AND disponivel = FALSE;
+ 
+-- ATIVIDADE 36 --
+DELETE FROM tb_livros
+WHERE disponivel = FALSE
+  AND ano_publicacao BETWEEN 1800 AND 1900;
+ 
+-- ATIVIDADE 37 --
+DELETE FROM tb_livros
+WHERE disponivel = FALSE
+  AND ano_publicacao < 1900;
+ 
+-- ATIVIDADE 38 --
+DELETE FROM tb_livros
+WHERE disponivel = FALSE
+  AND ano_publicacao >= 2000;
+ 
+-- ATIVIDADE 39 --
+DELETE FROM tb_livros
+WHERE autor IN (
+    SELECT autor
+    FROM (
+        SELECT autor
+        FROM tb_livros
+        GROUP BY autor
+        HAVING COUNT(*) > 2
+    ) AS sub
+);
+ 
+-- ATIVIDADE 40 --
+DELETE FROM tb_livros
+WHERE autor NOT LIKE '%J.K. Rowling%';
+ 
+SELECT * FROM tb_livros;
+
 
 
 
